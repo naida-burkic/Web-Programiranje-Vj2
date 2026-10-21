@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title><!DOCTYPE html>
+        <html xmlns:th="http://www.thymeleaf.org">
+        <head>
+        <meta charset="UTF-8"/>
+        <title>Hotel</title>
+    <style>
+        body { font-family: sans-serif; margin: 24px; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ddd; padding: 8px; }
+        th { background: #f2f2f2; }
+        .badge { background:#eee; padding:2px 6px; margin-right:6px; border-radius:4px; display:inline-block;}
+        nav a { margin-right: 12px; }
+    </style>
+</head>
+<body>
+<nav>
+    <a href="/hotel">Hotel</a>
+    <a href="/room">Room</a>
+    <a href="/reservation">Reservation</a>
+</nav>
+
+<h2>Home</h2>
+
+<table>
+    <thead>
+    <tr>
+        <th>ID</th><th>Name</th><th>Address</th><th>Rating</th><th>Contact</th><th>WebSite</th><th>Rooms</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="c : ${hotels}">
+
+        <td th:text="${c.id}"></td>
+        <td th:text="${c.name}"></td>
+        <td th:text="${c.address}"></td>
+        <td th:text="${c.rating}"></td>
+        <td th:text="${c.contact}"></td>
+        <td th:text="${c.website}"></td>
+        <td th:text="${c.totalRating()}"></td>
+        <td>
+        <span th:each="t : ${c.rooms}"
+              th:text="${t.name}" class="badge"></span>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>
+</title>
+</head>
+<body>
+
+</body>
+</html>

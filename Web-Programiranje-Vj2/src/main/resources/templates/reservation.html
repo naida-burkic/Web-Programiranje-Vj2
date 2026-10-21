@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Reservation</title>
+    <style>
+        body { font-family: sans-serif; margin: 24px; }
+        nav a { margin-right: 12px; }
+        .card { border:1px solid #ddd; padding:16px; border-radius:8px; margin-top:16px; }
+        .row { display:flex; gap:24px; }
+        .col { flex:1; }
+    </style>
+</head>
+<body>
+<nav>
+    <a href="/hotel">Hotel</a>
+    <a href="/rooms">Rooms</a>
+    <a href="/reservation">Reservation</a>
+</nav>
+
+<h2>Room Reservation</h2>
+
+<form th:action="@{/reservation/start}" method="post">
+    <label>Character:
+        <select name="HotelId" required>
+            <option th:each="c : ${hotel}" th:value="${c.id}"
+                    th:selected="${selectedId} == ${c.id}"
+                    th:text="${c.name + ' [P:'+ c.totalLives() + ']'}"></option>
+        </select>
+    </label>
+    &nbsp;&nbsp;
+    &nbsp;
+    <button type="submit">Reserve</button>
+</form>
+
+
+</div>
+</body>
+</html>
