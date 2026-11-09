@@ -15,19 +15,18 @@ public class HotelData {
     private long roomSeq = 1;
 
     public HotelData() {
-        // seed tools
-        saveRoom(new Room(null, 101, "Jednokrevetna", 1, false, true));
-        saveRoom(new Room(null, 102, "Dvokrevetna", 2, true, true));
-        saveRoom(new Room(null, 103, "Jednokrevetna", 3, true, false));
-        saveRoom(new Room(null, 104, "Jednokrevetna", 1, false, false));
-        saveRoom(new Room(null, 105, "Dvokrevetna", 2, true, true));
+        // seed rooms (dodali smo null za hotel, ili možeš proslijediti hotel kasnije)
+        saveRoom(new Room(null, 101, "Jednokrevetna", 1, false, true, null));
+        saveRoom(new Room(null, 102, "Dvokrevetna", 2, true, true, null));
+        saveRoom(new Room(null, 103, "Jednokrevetna", 3, true, false, null));
+        saveRoom(new Room(null, 104, "Jednokrevetna", 1, false, false, null));
+        saveRoom(new Room(null, 105, "Dvokrevetna", 2, true, true, null));
 
         // seed hotel
         saveHotel(new Hotel(null, "Zlatna Kruna", "Mese Selimovica 6", 5, "0603364987", "www.zlatnakruna.ba"));
         saveHotel(new Hotel(null, "Arabian Palace", "1 Vrbanja", 5, "062232938", "www.arabianpalace.com"));
     }
 
-    // Characters
     public List<Hotel> findAllHotels() {
         return new ArrayList<>(hotel.values());
     }
@@ -42,7 +41,6 @@ public class HotelData {
         return c;
     }
 
-    // Tools
     public List<Room> findAllRooms() {
         return new ArrayList<>(room.values());
     }
@@ -56,5 +54,4 @@ public class HotelData {
         room.put(t.getId(), t);
         return t;
     }
-
 }

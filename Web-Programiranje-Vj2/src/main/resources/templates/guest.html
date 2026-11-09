@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Rooms</title>
+    <style>
+        body { font-family: sans-serif; margin: 24px; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ddd; padding: 8px; }
+        th { background: #f2f2f2; }
+        nav a { margin-right: 12px; }
+        form { display:inline; }
+    </style>
+</head>
+<body>
+<nav>
+    <a href="/hotel">Hotel</a>
+    <a href="/rooms">Rooms</a>
+    <a href="/guests">Guests</a>
+    <a href="/reservation">Reservation</a>
+</nav>
+
+<h2>Guests</h2>
+
+<table>
+    <thead>
+    <tr>
+        <th>ID</th><th>Name</th><th>LastName</th><th>PhoneNumber</th><th>RoomNumber</th><th>KeyNumber</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="t : ${guests}">
+        <td th:text="${t.id}"></td>
+        <td th:text="${t.name}"></td>
+        <td th:text="${t.lastName}"></td>
+        <td th:text="${t.phoneNumber}"></td>
+        <td th:text="${t.roomNumber}"></td>
+        <td th:text="${t.keyNumber}"></td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>
